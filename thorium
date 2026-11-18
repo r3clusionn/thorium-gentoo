@@ -14,11 +14,13 @@ export GDK_SCALE=2 GDK_DPI_SCALE=0.5
 # No on-device ML models (optimization guide, omnibox head suggest): ~55 MB of
 # downloads plus background work at startup (batch 17).
 nomodels=OptimizationGuideModelDownloading,OptimizationHintsFetching,OptimizationTargetPrediction,OptimizationGuideOnDeviceModel,PageContentAnnotations,OmniboxOnDeviceHeadProviderNonIncognitoTabs,OmniboxOnDeviceHeadProviderIncognito
+# VaapiVideoEncoder: video calls encode on the GPU (VCN) instead of the CPU.
+# ParallelDownloading: big downloads use several connections.
 if [ -r /usr/local/lib/xcb8bit.so ]; then
 	export LD_PRELOAD=/usr/local/lib/xcb8bit.so${LD_PRELOAD:+:$LD_PRELOAD}
 	export XCB8BIT_EXE=/opt/thorium/thorium
 	exec /opt/thorium/thorium-browser --force-device-scale-factor=2 --use-angle=vulkan \
-		--enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan,VaapiVideoDecoder,VaapiIgnoreDriverChecks,AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL \
+		--enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan,VaapiVideoDecoder,VaapiIgnoreDriverChecks,AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,VaapiVideoEncoder,ParallelDownloading \
 		--disable-features=$nomodels "$@"
 fi
 # Without the shim: ANGLE over EGL, because the default (GLX) path can't bind

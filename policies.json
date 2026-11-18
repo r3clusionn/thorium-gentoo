@@ -2,5 +2,25 @@
   "BackgroundModeEnabled": false,
   "GenAILocalFoundationalModelSettings": 1,
   "NetworkPredictionOptions": 2,
-  "HighEfficiencyModeEnabled": true
+  "HighEfficiencyModeEnabled": true,
+  "ExtensionInstallBlocklist": [
+    "cfhdojbkjhnklbpkdaibdccddilifddb",
+    "gighmmpiobklfepjocnamgkkbiglidom"
+  ],
+  "DiskCacheSize": 67108864,
+  "SafeBrowsingProtectionLevel": 0,
+  "PasswordLeakDetectionEnabled": false,
+  "BatterySaverModeAvailability": 0,
+  "PrivacySandboxAdTopicsEnabled": false,
+  "PrivacySandboxSiteEnabledAdsEnabled": false,
+  "PrivacySandboxAdMeasurementEnabled": false,
+  "PrivacySandboxPromptEnabled": false,
+  "HistoryClustersVisible": false,
+  "ShoppingListEnabled": false,
+  "MetricsReportingEnabled": false,
+  "UrlKeyedAnonymizedDataCollectionEnabled": false,
+  "FeedbackSurveysEnabled": false,
+  "UserFeedbackAllowed": false,
+  "DefaultBrowserSettingEnabled": false,
+  "WebRtcEventLogCollectionAllowed": false
 }

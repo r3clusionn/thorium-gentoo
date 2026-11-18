@@ -11,7 +11,7 @@ The scripts that build and install the Thorium browser from source for one Gento
 - **`args.gn.local`:** Thorium's own release arguments (AVX-512 profile `avx512_skx`, ThinLTO, PGO, CFI, proprietary codecs, VA-API, Widevine) plus `use_cups = false`, since CUPS isn't installed.
 - **`bundle-libs.py`:** downloads NSS, NSPR and libxkbcommon from Gentoo's x86-64-v3 binhost, checks each package's SHA-1 against the binhost index, and keeps only the shared libraries.
 - **`install.sh`:** stages a stripped copy of the build into `/opt/thorium` with the bundled libraries and Thorium's AVX-512 launcher, then swaps it in atomically, keeping the previous install as `/opt/thorium.old`. English locales only. No setuid sandbox helper: the namespace sandbox is used.
-- **`policies.json`:** the managed policies installed to `/etc/chromium/policies/managed/thorium.json`: no background mode, no network prediction, memory saver on, and the on-device model download off.
+- **`policies.json`:** the managed policies installed to `/etc/chromium/policies/managed/thorium.json`: no background mode, no network prediction, memory saver on, the on-device model download off, a 64 MB HTTP cache per profile, AdBlock and Adblock Plus blocked, and no background work the laptop doesn't use: Safe Browsing, password leak checks, Energy Saver (it caps pages to 30 fps on battery), Privacy Sandbox topics and ad measurement, history clusters, shopping tracking, metrics and feedback reports.
 - **`env.sh`:** the paths and depot_tools setup the build uses.
 
 ## How to install
